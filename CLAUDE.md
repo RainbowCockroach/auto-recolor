@@ -17,6 +17,7 @@ npm run typecheck                # tsc --noEmit
 npm run lint                     # eslint .
 npm run build                    # typecheck + vite build into dist/
 npm run guide:images             # redraw the guide's pictures in public/guide (run after engine changes)
+node scripts/recolor-cli.mjs help         # command-line recolor for agents (JSON out)
 ```
 
 CI (`.github/workflows/pages.yml`) runs typecheck, lint, test, build on every push to `main` and deploys to GitHub Pages — a push to `main` is a live deploy. `vite.config.ts` sets `base: '/auto-recolor/'` for Pages.
@@ -35,6 +36,7 @@ Dependencies point one way: UI (`App.tsx`, `components/`) → glue (`hooks.ts`, 
 - **App state** (`App.tsx`, `hooks.ts`) — palettes, settings and preview background persist to localStorage (`auto-recolor.*` keys) via `usePersistentState` with a validating reader (`readPalettes`, `readSettings`); bad data falls back to defaults. `usePreview` / `useThumbs` re-render through the pool and mark old work stale on every change. Thumbnails are only made while the Results tab is on screen. Close `ImageBitmap`s you replace or drop. `model.ts` owns palette types and output naming (`slug`, `folderName`, `outputsFor` with `-2`, `-3` dedupe).
 - **Presets** (`presets.ts`, `PresetLibrary.tsx`) — ready-made community palettes; each must carry `credit` (creator + source URL), which the UI shows.
 - **Guide** (`Guide.tsx`, opened from the `?` under the dials) — explains every Tune control with pictures in `public/guide/`. They are real engine output over a drawn sprite (`scripts/guide-images.ts`); regenerate them when the engine or a default changes, and keep the guide's words in step with the dial labels and hints in `SettingsPanel.tsx`.
+- **CLI** (`scripts/recolor.ts`, started by `scripts/recolor-cli.mjs`) — the agent-facing way in: calls the engine and `model.ts` directly, so its files match the app's export byte for byte (`test/cli.test.ts` checks this). Keep it in step with app behavior (hue choice, palette order, settings file), and keep `AGENTS.md`, `.claude/skills/recolor-sprites/SKILL.md` and `public/llms.txt` in step with its flags.
 
 ## UI design
 

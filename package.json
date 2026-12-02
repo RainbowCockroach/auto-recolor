@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "guide:images": "rolldown scripts/guide-images.ts --platform node --format esm --file node_modules/.cache/guide-images.mjs && node node_modules/.cache/guide-images.mjs"
+    "guide:images": "rolldown scripts/guide-images.ts --platform node --format esm --file node_modules/.cache/guide-images.mjs && node node_modules/.cache/guide-images.mjs",
+    "recolor": "node scripts/recolor-cli.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fredoka": "5.3.0",

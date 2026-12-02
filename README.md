@@ -25,6 +25,19 @@ Every push to `main` deploys it to https://rainbowcockroach.github.io/auto-recol
 4. **What to recolor**: *Main color only* finds the image's main color (e.g. the leaves) and leaves the rest alone. Click the preview to choose a different color.
 5. **Save**: “Save to folder…” (Chrome/Edge) writes the folders straight to disk. “Download ZIP” works everywhere.
 
+## For scripts and AI agents
+
+The same engine runs from the command line, with JSON output and the same file names and settings file as the app:
+
+```
+npm install
+node scripts/recolor-cli.mjs help
+node scripts/recolor-cli.mjs analyze sprites/
+node scripts/recolor-cli.mjs recolor sprites/ --settings auto-recolor-settings.json --out recolored
+```
+
+Agents find the details in [AGENTS.md](AGENTS.md) and the [recolor-sprites skill](.claude/skills/recolor-sprites/SKILL.md); the site serves a pointer to them at `/auto-recolor/llms.txt`.
+
 ## How it works
 
 - **Color math** is done with [culori](https://culorijs.org) in OKLab/OKLCH, a color space where lightness matches what the eye sees. Colors the screen can't show are brought into sRGB with the CSS Color 4 gamut-mapping algorithm, which lowers saturation and keeps lightness and hue.
@@ -74,4 +87,5 @@ npm test           # unit tests
 npm run typecheck
 npm run lint
 npm run build      # production build into dist/
+npm run recolor -- help   # command-line recolor
 ```

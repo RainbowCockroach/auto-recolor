@@ -1,0 +1,21 @@
+# Auto Recolor
+
+> Recolors PNG sprites into every color of the user's palettes and saves them as
+> <image>/<image>_<palette>_<color>.png. Shading, soft semi-transparent edges and 16-bit depth are kept.
+> Runs fully in the browser; nothing is uploaded.
+
+The web page is made for people (drag and drop, color pickers, sliders). An AI agent or script
+should use the command-line tool in the source repository instead. It runs the same engine and
+writes identical files, with JSON output:
+
+```
+git clone https://github.com/RainbowCockroach/auto-recolor.git && cd auto-recolor && npm install
+node scripts/recolor-cli.mjs analyze sprite.png
+node scripts/recolor-cli.mjs recolor sprite.png --color warm/red=#d64541 --out recolored
+```
+
+## Docs
+
+- [Agent guide](https://github.com/RainbowCockroach/auto-recolor/blob/main/.claude/skills/recolor-sprites/SKILL.md): workflow, every flag, settings file format
+- [AGENTS.md](https://github.com/RainbowCockroach/auto-recolor/blob/main/AGENTS.md): short version
+- [README](https://github.com/RainbowCockroach/auto-recolor/blob/main/README.md): how the recolor works, credits
